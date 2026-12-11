@@ -697,7 +697,7 @@ class Fighter {
       if (t === 16) { this.rushing = true; world.pop(this.x, this.H + 34, 'POT OF GOLD!', '#ffd257', 28); Sound.play('goal'); }
       end(26);
     } else if (who === 'can') {
-      if (t === 12) { this.can = new SmokeCan(this); world.things.push(this.can); }
+      if (t === 12) { this.can = new BeerCanBong(this); world.things.push(this.can); }
       end(24);
     } else if (who === 'super') {
       if (t === 24) { this.superT = 600; world.shake = 12; Sound.play('thunder'); world.pop(this.x, this.H + 34, 'SUPER MODE!', '#9fe8ff', 30); world.puffs(this.x, 60, '#9fe8ff', 30); }
@@ -1194,7 +1194,7 @@ function drawPlate(x, y, a) {
 }
 
 /* Bobby's smoking can: sits until he presses special again */
-class SmokeCan {
+class BeerCanBong {
   constructor(f) { Object.assign(this, { owner: f, x: f.x + f.face * 30, y: f.y + f.H * .6, vx: f.face * 7.5, vy: 6, t: 0, dead: false }); }
   update(w) {
     const o = this.owner; this.t++;
