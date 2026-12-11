@@ -205,7 +205,7 @@ const CHARS = {
   bobby: { name: 'BOBBY', inches: 70, build: 1, skin: '#eec09b', hair: 'buzz', hc: '#6b4a30', top: 'longsleeve', tc: '#ebe7dc', sleeve: '#27406b', pants: '#7b808c', shoe: '#22242c',
     speed: 4.2, jump: 13, atk: mvR('slap', 30, 12, 14, 340, 4.5, 'ball'), spc: 'can', cd: 360, atkName: 'Fastball', spcName: 'Beer Can Bong' },
   theo: { name: 'THEO', inches: 65, build: .96, skin: '#eab98f', hair: 'messy', hc: '#2f2018', top: 'hoodie', tc: '#6c47a8', pants: '#23252d', shoe: '#e9e9ee', kendama: true,
-    speed: 4.5, jump: 13.5, atk: mv('punch', 24, 8, 13, 100, 6.5), spc: 'super', cd: 1200, atkName: 'Kendama', spcName: 'Super Mode' },
+    speed: 4.5, jump: 13.5, atk: mv('punch', 24, 8, 13, 100, 6.5), spc: 'super', cd: 1200, atkName: 'Kendama', spcName: 'Super Saiyan' },
   connal: { name: 'CONNAL', inches: 69, build: 1.14, vtaper: true, skin: '#e6b98c', hair: 'long', hc: '#17110e', top: 'compression', tc: '#3d5570', pants: '#17181c', shoe: '#2a2a31', cargo: true, bandana: '#a3232f', stache: true,
     speed: 4.2, jump: 13, atk: mvR('slap', 24, 9, 11, 270, 7, 'plate'), spc: 'chug', cd: 1100, atkName: 'Plate Toss', spcName: 'Monster Energy' },
   logan: { name: 'LOGAN', inches: 20, build: 1, tiny: true, skin: '#f1c9a5', hair: 'none', hc: '#2f8fa0', top: 'none', tc: '#2f8fa0', pants: '#333333', shoe: '#222222',
@@ -700,7 +700,7 @@ class Fighter {
       if (t === 12) { this.can = new BeerCanBong(this); world.things.push(this.can); }
       end(24);
     } else if (who === 'super') {
-      if (t === 24) { this.superT = 600; world.shake = 12; Sound.play('thunder'); world.pop(this.x, this.H + 34, 'SUPER MODE!', '#9fe8ff', 30); world.puffs(this.x, 60, '#9fe8ff', 30); }
+      if (t === 24) { this.superT = 600; world.shake = 12; Sound.play('thunder'); world.pop(this.x, this.H + 34, 'Super Saiyan!', '#9fe8ff', 30); world.puffs(this.x, 60, '#9fe8ff', 30); }
       end(30);
     } else if (who === 'chug') {
       if (t === 40) { const heal = Math.round(this.max * .15); this.hp = Math.min(this.max, this.hp + heal); world.pop(this.x, this.H + 34, '+' + heal + ' HP', '#7dff9a', 28); Sound.play('ok'); }
@@ -1626,7 +1626,7 @@ class Select {
       koala: 'Summons the lopsided koala for a strange ranged attack.',
       pot: 'Unleashes the Pot of Gold special.',
       can: 'Throws a Beer Can Bong as a special attack.',
-      super: 'Activates Super Mode for a powered-up state.',
+      super: 'Activates Super Saiyan for a powered-up state.',
       chug: 'Drinks an energy boost to power up.',
       none: 'This character has no special move.'
     };
