@@ -4,14 +4,190 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Game Launcher</title>
-</head>
-<body>
-    <h1>Game Launcher</h1>
+    <meta name="theme-color" content="#080808">
+    <title>Short Fighter | Game Launcher</title>
 
-    <button onclick="location.href='Short Fighter V1.html'">Launch Game 1</button>
-    <button onclick="location.href='Short Fighter V2.html'">Launch Game 2</button>
-    <button onclick="location.href='Short Fighter V3.html'">Launch Game 3</button>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(ellipse at top, #242424 0%, #101010 45%, #050505 100%);
+            color: #fff;
+            font-family: Arial, Helvetica, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 750px;
+            text-align: center;
+        }
+
+        .tag {
+            color: #888;
+            font-size: 11px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        h1 {
+            font-size: clamp(42px, 9vw, 76px);
+            font-weight: 900;
+            letter-spacing: -4px;
+            text-transform: uppercase;
+        }
+
+        h1 span {
+            color: #d4a843;
+        }
+
+        .subtitle {
+            color: #777;
+            margin-top: 12px;
+            font-size: 14px;
+            letter-spacing: 2px;
+        }
+
+        .divider {
+            width: 55px;
+            height: 3px;
+            background: #d4a843;
+            margin: 35px auto;
+        }
+
+        .games {
+            display: grid;
+            gap: 15px;
+        }
+
+        .game {
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 27px;
+            background: linear-gradient(110deg, #191919, #111);
+            border: 1px solid #292929;
+            border-radius: 10px;
+            cursor: pointer;
+            text-align: left;
+            transition: 0.25s ease;
+            color: white;
+            text-decoration: none;
+        }
+
+        .game:hover {
+            transform: translateY(-4px);
+            border-color: #d4a843;
+            background: linear-gradient(110deg, #242019, #151515);
+            box-shadow: 0 8px 30px #d4a84315;
+        }
+
+        .game-info h2 {
+            font-size: 19px;
+            margin-bottom: 7px;
+        }
+
+        .game-info p {
+            font-size: 12px;
+            color: #777;
+        }
+
+        .version {
+            color: #d4a843;
+            font-size: 11px;
+            letter-spacing: 2px;
+            margin-bottom: 7px;
+        }
+
+        .arrow {
+            font-size: 25px;
+            color: #555;
+            transition: 0.25s;
+        }
+
+        .game:hover .arrow {
+            color: #d4a843;
+            transform: translateX(5px);
+        }
+
+        footer {
+            margin-top: 45px;
+            color: #444;
+            font-size: 11px;
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 480px) {
+            .game {
+                padding: 20px;
+            }
+
+            h1 {
+                letter-spacing: -2px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <div class="tag">Official Game Launcher</div>
+
+        <h1>SHORT <span>FIGHTER</span></h1>
+
+        <p class="subtitle">SELECT YOUR VERSION</p>
+
+        <div class="divider"></div>
+
+        <section class="games">
+
+            <a class="game" href="Short%20Fighter%20V1.html">
+                <div class="game-info">
+                    <div class="version">VERSION 01</div>
+                    <h2>Short Fighter V1</h2>
+                    <p>The original experience.</p>
+                </div>
+                <div class="arrow">→</div>
+            </a>
+
+            <a class="game" href="Short%20Fighter%20V2.html">
+                <div class="game-info">
+                    <div class="version">VERSION 02</div>
+                    <h2>Short Fighter V2</h2>
+                    <p>The second generation.</p>
+                </div>
+                <div class="arrow">→</div>
+            </a>
+
+            <a class="game" href="Short%20Fighter%20V3.html">
+                <div class="game-info">
+                    <div class="version">VERSION 03</div>
+                    <h2>Short Fighter V3</h2>
+                    <p>The latest generation.</p>
+                </div>
+                <div class="arrow">→</div>
+            </a>
+
+        </section>
+
+        <footer>
+            SHORT FIGHTER © 2026
+        </footer>
+
+    </main>
 
 </body>
 </html>
