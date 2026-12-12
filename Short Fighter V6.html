@@ -1,4 +1,12 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+  #yuri-easter-egg{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:#000;color:#fff}
+  #yuri-easter-egg.active{display:flex}
+  #yuri-easter-egg .yuri-card{display:none;width:min(94vw,960px);animation:yuriFade .8s ease both}
+  #yuri-easter-egg.show-card .yuri-card{display:block}
+  #yuri-easter-egg .gameplay-shot{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#080808;border:1px solid #393939;box-shadow:0 0 42px #333}
+  @keyframes yuriFade{from{opacity:0}to{opacity:1}}
+
+</style></head><body>
 <title>Short Fighter</title>
 <meta name="claude:search" content="A keyboard-controlled 2D fighting game with a five level side-scrolling story, boss fights, a Rocker Liege car mini game, endless waves, training and two player versus on one keyboard. Players pick a cartoon fighter and battle through to a castle finale. Arcade brawler with health bars and special moves.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Chakra+Petch:wght@600;700&display=swap">
@@ -33,6 +41,7 @@
 </style>
 <div id="setup-screen"><div class="setup-card"><div class="setup-title">SHORT FIGHTER</div><h2>CHOOSE YOUR CONTROLS</h2><p>Choose how you want to play. You can change this later in How to Play.</p><div class="setup-options"><button class="setup-choice" data-mode="keyboard"><strong>⌨ KEYBOARD</strong><small>Classic keyboard controls</small></button><button class="setup-choice" data-mode="controller"><strong>🎮 CONTROLLER</strong><small>Use a connected gamepad</small></button><button class="setup-choice" data-mode="touch"><strong>☝ TOUCH</strong><small>On-screen mobile buttons</small></button></div></div></div>
 <div id="binding-screen" hidden><div class="binding-card"><div class="setup-title">CONTROL SETTINGS</div><p>Click a binding, then press a key or controller button. Touch buttons can be reassigned below.</p><div id="binding-content"></div><p id="binding-status" aria-live="polite"></p><button id="binding-close">DONE</button><button id="binding-reset">RESET DEFAULTS</button></div></div>
+<div id="yuri-easter-egg" aria-hidden="true"><div class="yuri-card"><img class="gameplay-shot" id="yuri-gameplay-shot" alt="Screenshot of the current Short Fighter gameplay"></div></div>
 <div id="touch-controls"><div class="touch-group"><button class="touch-btn" data-touch="left">LEFT</button><button class="touch-btn" data-touch="right">RIGHT</button></div><div class="touch-group"><button class="touch-btn" data-touch="jump">JUMP</button><button class="touch-btn" data-touch="attack">ATTACK</button><button class="touch-btn" data-touch="special">SPECIAL</button></div></div>
 <div id="stage"><canvas id="game" tabindex="0" width="960" height="540" aria-label="Short Fighter game. Needs a keyboard."></canvas></div>
 <div class="bar">
@@ -44,6 +53,8 @@
 "use strict";
 /* ============ core: canvas, input, sound, save ============ */
 const W = 960, H = 540, FLOOR = 462, GRAV = 0.72;
+// Replace this with your image URL (or a data:image/... URL) in GitHub.
+const YURI_IMAGE_URL = "PASTE_YOUR_IMAGE_URL_HERE";
 const cv = document.getElementById('game');
 const ctx = cv.getContext('2d');
 function fitCanvas() {
@@ -1095,6 +1106,19 @@ class Battle {
       Sound.play('goal');
     }
     for (const f of human('emerson')) f.holo = !!(this.gojo && this.gojo.has(f.team));
+    if (typed.endsWith('yuri') && this.intro <= 0 && !this.winner && !this.paused && !this.yuriScene && human('logan').length) {
+      typed = '';
+      const logan = human('logan')[0];
+      this.yuriScene = { fighter: logan, t: 0 };
+      logan.vx = 0; logan.vy = 0; logan.setState('idle');
+      const overlay = document.getElementById('yuri-easter-egg');
+      const shot = document.getElementById('yuri-gameplay-shot');
+      if (YURI_IMAGE_URL && YURI_IMAGE_URL !== 'PASTE_YOUR_IMAGE_URL_HERE') shot.src = YURI_IMAGE_URL;
+      else shot.removeAttribute('src');
+      overlay.classList.remove('show-card'); overlay.classList.add('active');
+      overlay.setAttribute('aria-hidden', 'false');
+      Sound.play('thunder');
+    }
     if (typed.endsWith('sayori') && this.intro <= 0 && !this.winner && !this.paused && human('quin').length) { typed = ''; this.sayoriHang(human('quin')[0]); }
   }
   damage(a, o, dmg, h) {
@@ -1207,6 +1231,19 @@ class Battle {
     }
   }
   update() {
+    if (this.yuriScene) {
+      const scene = this.yuriScene;
+      scene.t++;
+      if (scene.t === 36) document.getElementById('yuri-easter-egg').classList.add('show-card');
+      if (scene.t >= 118) {
+        const overlay = document.getElementById('yuri-easter-egg');
+        overlay.classList.remove('active', 'show-card'); overlay.setAttribute('aria-hidden', 'true');
+        scene.fighter.hp = 0; scene.fighter.state = 'ko'; scene.fighter.t = 0;
+        scene.fighter.stun = 0; scene.fighter.dazed = 0; scene.fighter.vx = 0; scene.fighter.vy = 0;
+        this.yuriScene = null;
+      }
+      if (this.yuriScene) return;
+    }
     if (typed.endsWith('bestbooks') || typed.endsWith('piratetoken')) {
       for (const f of this.f) {
         if (f.ctrl !== undefined && !f.cheat) {
