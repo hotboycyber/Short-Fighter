@@ -670,10 +670,11 @@ class Fighter {
       return;
     }
     const grounded = this.y <= 0 && this.vy <= 0;
-    /* Emerson's secret: E fires the purple once it is unlocked */
-    if (this.holo && pressed.has('KeyE') && this.alive && this.stun <= 0 && !this.dazed && !this.thrown && this.state !== 'special') {
-      this.state = 'special'; this.t = 0; this.casting = 'holo'; this.queued = false; this.hitSet.clear(); Sound.play('spc');
+    /* Secret E abilities: Emerson's purple and Jude's Domain Expansion */
+    if (((this.holo && this.id === 'emerson') || (this.domain && this.id === 'jude')) && pressed.has('KeyE') && this.alive && this.stun <= 0 && !this.dazed && !this.thrown && this.state !== 'special') {
+      this.state = 'special'; this.t = 0; this.casting = this.id === 'jude' ? 'domain' : 'holo'; this.queued = false; this.hitSet.clear(); Sound.play('spc');
     }
+    if (this.id === 'jude' && this.domain) this.cd = 0;
     /* a second press of special bursts Bobby's can */
     if (inp.spcP && this.can && this.alive && this.stun <= 0 && !this.dazed && !this.thrown) { this.can.burst(world); inp = Object.assign({}, inp, { spcP: false }); }
     if (this.state === 'ko') { this.t++; this.vx *= .9; }
@@ -767,6 +768,18 @@ class Fighter {
     } else if (who === 'holo') {
       if (t === 14) { shot({ type: 'holo', x: this.x + f * 50, y: Math.max(handY, 70), vx: f * 11, r: 46, pct: .8, unblockable: true, life: 120, stun: 40, kb: 10, up: 8 }); world.shake = 14; Sound.play('boom'); world.pop(this.x, this.H + 34, 'HOLO PURPLE', '#c58bff', 32); }
       end(26);
+    } else if (who === 'domain') {
+      if (t === 14) {
+        world.shake = 22; Sound.play('thunder');
+        world.pop(this.x, this.H + 48, 'DOMAIN EXPANSION: INFINITE VOID', '#c58bff', 30);
+        world.puffs(this.x, this.H * .65, '#c58bff', 38);
+        for (const o of world.f) {
+          if (o.team === this.team || !o.alive) continue;
+          o.inv = 0; o.thrown = null;
+          world.damage(this, o, o.hp, { kb: 0, stun: 30, from: this.x, unblockable: true, kill: true, special: true });
+        }
+      }
+      end(42);
     } else if (who === 'beam') {
       if (t === 14) { world.things.push(new Beam(this)); Sound.play('spc'); }
       end(48);
@@ -950,6 +963,15 @@ class Battle {
       for (const f of human('emerson')) { this.gojo = this.gojo || new Set(); this.gojo.add(f.team); this.pop(f.x, f.H + 34, 'SECRET: PRESS E', '#c58bff', 22); }
       Sound.play('goal');
     }
+    if (typed.endsWith('heyjude') && human('jude').length) {
+      typed = '';
+      for (const f of human('jude')) {
+        f.domain = true;
+        f.cd = 0;
+        this.pop(f.x, f.H + 34, 'SECRET UNLOCKED: DOMAIN EXPANSION', '#c58bff', 22);
+      }
+      Sound.play('goal');
+    }
     for (const f of human('emerson')) f.holo = !!(this.gojo && this.gojo.has(f.team));
     if (typed.endsWith('sayori') && this.intro <= 0 && !this.winner && !this.paused && human('quin').length) { typed = ''; this.sayoriHang(human('quin')[0]); }
   }
@@ -1095,8 +1117,8 @@ class Battle {
     for (const f of this.f) {
       let inp = noInput();
       if (!this.winner && f.alive) inp = f.ctrl !== undefined ? readCtrl(f.ctrl) : f.ai && !this.o.insta ? think(f, this) : noInput();
-      /* once E is the purple it no longer doubles as attack */
-      if (f.holo && pressed.has('KeyE') && !pressed.has('KeyF')) inp.atkP = false;
+      /* Secret E abilities no longer double as a normal attack */
+      if (((f.holo && f.id === 'emerson') || (f.domain && f.id === 'jude')) && pressed.has('KeyE') && !pressed.has('KeyF')) inp.atkP = false;
       const free = f.state === 'idle' || f.state === 'walk' || f.state === 'jump' || f.state === 'block';
       if (f.ctrl !== undefined && free && !this.winner) {
         const o = this.nearest(f);
