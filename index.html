@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -120,6 +121,29 @@
             transform: translateX(5px);
         }
 
+        /* Highlight the newest version */
+        .game.latest {
+            border-color: #d4a843;
+            background: linear-gradient(110deg, #292315, #151515);
+            box-shadow: 0 0 20px #d4a84312;
+        }
+
+        .game.latest .arrow {
+            color: #d4a843;
+        }
+
+        .latest-label {
+            display: inline-block;
+            margin-left: 10px;
+            padding: 3px 7px;
+            border: 1px solid #d4a84355;
+            border-radius: 4px;
+            color: #d4a843;
+            font-size: 9px;
+            letter-spacing: 1px;
+            vertical-align: middle;
+        }
+
         footer {
             margin-top: 45px;
             color: #444;
@@ -134,6 +158,10 @@
 
             h1 {
                 letter-spacing: -2px;
+            }
+
+            .latest-label {
+                margin-left: 5px;
             }
         }
     </style>
@@ -184,7 +212,16 @@
                 <div class="game-info">
                     <div class="version">VERSION 04</div>
                     <h2>Short Fighter V4</h2>
-                    <p>The latest generation.</p>
+                    <p>The previous generation.</p>
+                </div>
+                <div class="arrow">→</div>
+            </a>
+
+            <a class="game latest" href="Short%20Fighter%20V5.html">
+                <div class="game-info">
+                    <div class="version">VERSION 05</div>
+                    <h2>Short Fighter V5 <span class="latest-label">LATEST</span></h2>
+                    <p>The newest generation.</p>
                 </div>
                 <div class="arrow">→</div>
             </a>
@@ -199,3 +236,4 @@
 
 </body>
 </html>
+```
